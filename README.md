@@ -2,14 +2,18 @@
 
 This project provides an automated ETL (Extract, Transform, Load) pipeline to ingest, clean, and map raw IPL 2026 data into a MySQL database, which is then connected to Power BI for creating rich, interactive visualization dashboards.
 
+* **Data Source**: Raw data collected from **ESPN Cricinfo**.
+* **Data Cleaning**: Preprocessing and cleaning performed using **Google Colab**.
+
 ## Project Architecture
 
 ```mermaid
 graph TD
-    A[Cleaned CSV Data] -->|load_Dimension.py| B(Python ETL Script)
-    B -->|SQLAlchemy / PyMySQL| C[MySQL Database: ipl_2026]
-    C -->|DirectQuery / Import| D[Power BI Desktop]
-    D -->|Visualizations| E[Interactive Dashboard]
+    A[ESPN Cricinfo Raw Data] -->|Google Colab| B(Cleaned CSV Data)
+    B -->|load_Dimension.py| C(Python ETL Script)
+    C -->|SQLAlchemy / PyMySQL| D[MySQL Database: ipl_2026]
+    D -->|DirectQuery / Import| E[Power BI Desktop]
+    E -->|Visualizations| F[Interactive Dashboard]
 ```
 
 ---
